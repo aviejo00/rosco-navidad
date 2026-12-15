@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Pasapalabra · Especial Navidad</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112f55;--blue:#1265c4;--red:#dc3045;--gold:#ffda61;color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif}
+body,h1,h2,h3,p,fieldset,legend{margin:0;padding:0}
+body{background:#08264b;min-height:100vh}
+[hidden]{display:none!important}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+button,label,summary,input[type=checkbox]{cursor:pointer}
+button,input{font:inherit;color:inherit}
+button,.seg span,.soundRow,header,.watch,.dialogActions,.how{display:flex;align-items:center;justify-content:center;gap:.5em}
+button{border:none;border-radius:14px;min-height:42px;padding:8px 16px;font-weight:700;background:#e6eff9;transition:filter .15s,transform .15s}
+button:enabled:hover,.seg label:hover span{filter:brightness(.95)}
+button:enabled:active{transform:translateY(2px)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible,.seg input:focus-visible+span{outline:3px solid #ffac1d;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.icon{width:1.24em;height:1.24em;flex:none}
+.srOnly,.seg input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#scenery,#sky,#confetti{inset:0;position:fixed;overflow:hidden;pointer-events:none}
+#scenery{z-index:-1;background:radial-gradient(ellipse at 29% 92%,#3389b5 0%,#124c83 33%,transparent 67%),linear-gradient(160deg,#061938 4%,#0a2856 60%,#165f91)}
+#sky i,#confetti i{position:absolute;font-style:normal}
+.twinkle{color:#ffe49a}
+.snowflake{width:.18em;height:.18em;border-radius:50%;background:white;animation:drift 18s linear infinite}
+@keyframes drift{from{transform:translate(-12px,-12vh)}to{transform:translate(18px,12vh)}}
+.lights,.land{position:absolute;width:100%;left:0}
+.lights{height:clamp(64px,11vh,124px);top:0;filter:drop-shadow(0 0 7px #ffdf79a6)}
+.land{bottom:0;height:clamp(170px,32vh,420px)}
+#home{width:min(1140px,93%);margin:auto;min-height:100svh;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:5%;padding:clamp(76px,10vh,122px) 0 clamp(30px,5vh,80px)}
+.hero{text-align:center;color:#fff;text-shadow:0 3px 4px #06255299;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero h1{width:100%;font-family:"Arial Rounded MT Bold","Segoe UI",sans-serif;font-weight:900}
+.hero h1>span:first-child{display:block;color:#fffbeb;font-size:clamp(50px,6.42vw,82px);letter-spacing:-.018em;line-height:1.16;transform:rotate(-3deg);text-shadow:0 5px #1a5b92,0 8px #052d56,0 12px 18px #011b4266}
+.ribbon{width:fit-content;margin:19px auto 0;background:linear-gradient(#ec4350,#ce1c39);font-size:clamp(22px,2.4vw,32px);line-height:1.2;padding:.22em .55em .28em;display:flex;gap:.5em;align-items:center;border-radius:8px;position:relative;box-shadow:0 5px 0 #9c1933;text-shadow:0 2px #af243a;letter-spacing:-.025em}
+.ribbon:before,.ribbon:after{content:"";position:absolute;background:#b81d39;width:1.6em;height:95%;top:23%;z-index:-1;left:-1.15em;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,29% 50%)}
+.ribbon:after{left:auto;right:-1.15em;transform:scaleX(-1)}
+.ribbon svg{width:.85em;height:.85em;fill:#ffde62}
+.hero p{font-size:clamp(18px,1.9vw,25px);font-weight:600;margin:24px auto 10px}
+#nativity{width:100%;max-height:min(43vh,380px);overflow:visible;filter:drop-shadow(0 10px 12px #00234b3d)}
+.paper,dialog{background:#fffdf6;border:1px solid #fff;border-radius:30px;color:var(--ink);box-shadow:0 7px 0 #c4d9e8,0 20px 50px #03163055}
+#settings{padding:clamp(24px,3.8vh,40px) clamp(24px,2.8vw,40px) 18px;display:grid;gap:clamp(14px,2.35vh,23px);font-size:17px}
+#settings h2{display:flex;align-items:center;justify-content:space-between;font-size:clamp(25px,2.35vw,32px);letter-spacing:-.035em;font-weight:800;line-height:1.2}
+.holly{width:1.72em;transform:rotate(12deg)}
+fieldset{border:none;min-width:0}
+legend,.soundRow{font-weight:700}
+legend{margin-bottom:10px}
+legend .icon{vertical-align:-.25em;margin-right:.45em}
+small{font-size:.85em;font-weight:500;color:#526682}
+.seg{display:flex;padding:5px;border-radius:16px;background:#e8eff6;gap:3px}
+.seg label{flex:1}
+.seg span{font-weight:700;border-radius:12px;min-height:45px}
+.seg input:checked+span{background:var(--blue);color:white;box-shadow:0 3px 6px #134a952b}
+.names label{display:block;position:relative}
+.names label+label{margin-top:10px}
+.names svg{position:absolute;width:26px;height:26px;left:15px;top:calc(50% - 13px)}
+.names input{width:100%;border:2px solid #d5e0ec;border-radius:13px;padding:0 12px 0 52px;height:clamp(46px,6.3vh,54px);font-weight:600;background:white}
+.names input::placeholder{font-weight:500;color:#667791}
+.durations{background:transparent;padding:0;gap:8px}
+.durations span{border:2px solid #d6e0e9;background:#fff;min-height:42px;font-size:16px}
+.durations label:last-child{flex:1.32}
+.durations input:checked+span{border-color:var(--blue)}
+.soundRow{justify-content:flex-start}
+#sound{appearance:none;position:relative;width:52px;height:29px;border-radius:20px;margin:0 0 0 auto;background:#8093aa}
+#sound:checked{background:#07875d}
+#sound:after{content:"";background:white;border-radius:100%;width:21px;height:21px;position:absolute;left:4px;top:4px;box-shadow:0 2px 3px #16233444}
+#sound:checked:after{left:27px}
+.primary,#incorrect{background:linear-gradient(#ee4050,#d31e38);color:white;box-shadow:0 5px 0 #a41630}
+.start,#again{min-height:clamp(54px,7.6vh,66px);font-size:clamp(20px,1.8vw,24px);font-weight:800}
+.start .icon{height:1em;width:1em}
+.how{color:#1a5295;background:none;padding:0;min-height:35px;justify-self:center}
+.inGame .land,.inGame .lights{display:none}
+#board{color:#fff;width:min(1580px,97%);margin:auto;padding:12px 0 20px;display:grid;gap:12px;min-height:100svh;align-content:center}
+header{gap:10px}
+header h1{font-size:clamp(22px,2vw,32px);font-weight:900;letter-spacing:-.03em;margin-right:auto}
+header small{color:var(--gold);font-size:.74em;font-weight:700}
+header button{background:#224779;border:1px solid #5174a2;padding:8px 12px;font-size:15px}
+.watch{font-size:23px;font-variant-numeric:tabular-nums;min-width:120px;color:#ffe488}
+.urgent{color:#ff9b9b}
+#teams{display:flex;justify-content:center;gap:12px}
+.team{display:flex;align-items:center;justify-content:center;gap:3%;background:#092449e8;border:3px solid #39618b;border-radius:24px;flex:1;min-width:0;padding:5px 12px 5px 5px;max-width:660px}
+.team.active{border-color:#ffdb58;background:#0b3668;box-shadow:0 0 18px #ffd5523a}
+.ring{position:relative;width:min(42vh,60%);flex:none}
+.wheel{display:block;width:100%;overflow:visible}
+.wheel circle{fill:#2175d1;stroke:#80bbff;stroke-width:1.5}
+.wheel text{fill:white;text-anchor:middle;font-weight:900;font-size:22px}
+.wheel .passed circle{fill:#ffdb5b;stroke:#fff1b1}
+.wheel .passed text:not(.mark){fill:#422d06}
+.wheel .correct circle{fill:#008557;stroke:#52efa0}
+.wheel .incorrect circle{fill:#d32d48;stroke:#ff8293}
+.wheel .halo{fill:none!important;stroke:#fff!important;stroke-width:4;filter:drop-shadow(0 0 4px gold)}
+.wheel .mark{font-size:18px}
+.wheel .passed .mark{fill:#ffdb5b}
+.wheel .correct .mark{fill:#52efa0}
+.wheel .incorrect .mark{fill:#ff9ba7}
+.center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:clamp(15px,1.32vw,22px);font-weight:600}
+.center b{font-size:2.5em;line-height:1.1}
+.stats{width:37%;min-width:0;max-width:230px;font-weight:600}
+.stats h2,.turn,.timeout,.summary{overflow-wrap:anywhere}
+.stats h2{font-size:clamp(18px,1.6vw,27px);line-height:1.14;margin:4px 0 10px}
+.turn{color:#ffde72;font-size:17px}
+.stat{border-top:1px solid #ffffff36;display:flex;justify-content:space-between;align-items:center;gap:3px;padding:5px 0;font-size:clamp(14px,1.1vw,18px)}
+.stat b{font-size:1.25em}
+.stat:last-child b{color:var(--gold)}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 23px;font-weight:600;font-size:14px}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;background:#59abff;border-radius:50%;margin-right:6px}
+.legend span:nth-child(2):before{background:#ffdf53}
+.legend span:nth-child(3):before{background:#42e79c}
+.legend span:nth-child(4):before{background:#ff6178}
+.legend span:nth-child(5):before{background:none;box-shadow:0 0 0 2px #fff,0 0 7px gold}
+.question{position:relative;padding:16px 3%;border-radius:24px;box-shadow:0 4px 0 #b6d5f1}
+.clue{display:flex;align-items:center;gap:24px}
+#letter{flex:none;display:grid;place-items:center;width:1.52em;aspect-ratio:1;border-radius:50%;font-size:clamp(46px,5vw,78px);font-weight:900;background:var(--blue);color:white;box-shadow:inset 0 -5px #0e4b96}
+#mode{font-size:clamp(18px,1.6vw,25px);color:#1258a5}
+#prompt{font-size:clamp(22px,2.35vw,36px);line-height:1.2;font-weight:700;letter-spacing:-.015em;text-wrap:pretty}
+#hintText:not(:empty),#answer:not(:empty),.timeout{text-align:center;margin-top:8px;font-size:clamp(18px,1.65vw,25px);font-weight:700}
+#hintText{color:#794400}
+#answer.correct{color:#04774b}
+#answer.incorrect,.timeout{color:#b51a36}
+#answer:not(.reveal):not(:empty){font-size:30px}
+#tools,#actions{display:flex;justify-content:center;gap:14px;margin-top:12px}
+#tools button{font-size:17px;background:#e5effa;color:#153e70}
+#actions{margin-top:4px}
+#actions button{flex:1;font-size:clamp(20px,1.9vw,30px);min-height:clamp(54px,8vh,76px);font-weight:800}
+#correct{background:#05855a;color:white;box-shadow:0 5px #04563e}
+#passed,#continue{color:var(--ink);background:#ffda59;box-shadow:0 5px #d5982e}
+#continue{max-width:460px}
+dialog{padding:28px;width:min(94%,610px);max-height:88svh;line-height:1.5;font-size:17px}
+dialog::backdrop{background:#021429b8}
+dialog p:not(:empty){margin:12px 0}
+dialog ul{padding-left:22px}
+.dialogActions{justify-content:flex-end;margin-top:20px}
+#results{width:min(900px,94%);margin:auto;text-align:center;padding:40px 0 65px}
+#endingArt{width:min(340px,65%);margin:0 auto -12px;position:relative}
+.completed #endingArt{filter:drop-shadow(0 0 25px #ffdc65)}
+.completed .portalGlow{filter:brightness(1.35)}
+.summary{padding:30px}
+.summary h1{font-size:clamp(26px,3vw,40px)}
+.summary h2{color:#0a7759;margin:6px auto 24px}
+.entry{display:grid;align-items:center;grid-template-columns:2fr repeat(4,1fr);background:#e8eff9;margin:9px auto;padding:10px;gap:6px;border-radius:14px}
+.entry.leading{background:#ffefb6}
+.entry b{display:block;font-size:24px}
+.entry span{font-size:15px;font-weight:600}
+.summary>p{font-size:20px;font-weight:600;margin:20px auto}
+#again{margin:0 auto 26px}
+details{text-align:left;padding:14px;border-top:1px solid #cfdaea}
+summary{font-size:18px;font-weight:700}
+details p{padding:9px 0}
+details strong{color:#096746}
+#confetti i{color:#ffce44;top:-40px;animation:fall 3.5s ease-in forwards;font-size:25px}
+#confetti i:nth-child(3n){color:#e94254}
+#confetti i:nth-child(3n+1){color:#36cd93}
+@keyframes fall{to{transform:translateY(110vh) rotate(420deg)}}
+@media(min-width:901px) and (max-height:800px){
+ #home{padding:68px 0 24px}
+ #settings{gap:13px;padding-top:22px;padding-bottom:14px}
+ .names input{height:46px}
+ #board{gap:8px;padding:8px 0 15px}
+ .ring{width:min(38vh,60%)}
+ .question{padding:11px 2%}
+ #tools{margin-top:8px}
+ #actions{margin-top:5px}
+ .stat{padding:3px 0}
+}
+@media(max-width:1120px){
+ header small{display:none}
+ .team{padding:4px;gap:2%}
+ .ring{width:54%}
+ .stats{width:42%}
+ .turn,.stat{font-size:14px}
+ #settings{font-size:16px}
+ .durations span{font-size:14px}
+}
+@media(max-width:900px){
+ #home{display:flex;flex-direction:column;width:min(94%,530px);padding:75px 0 48px;gap:0}
+ #settings{width:100%;z-index:1}
+ #nativity{width:70%;margin-bottom:-10px}
+ .hero{width:100%}
+ .hero h1>span:first-child{font-size:clamp(38px,12vw,66px)}
+ .ribbon{margin-top:12px}
+ .hero p{margin:16px auto 5px}
+ .lights{width:190%}
+ header{flex-wrap:wrap;gap:6px}
+ header h1{width:100%;text-align:center}
+ header button{font-size:14px;padding:8px}
+ #teams{flex-wrap:wrap;gap:7px}
+ .team{flex-basis:100%;padding:6px;max-width:100%}
+ .ring{width:min(52%,220px)}
+ .stats{width:44%}
+ .stat{padding:3px 0}
+ .clue{gap:12px}
+ #tools,#actions{flex-wrap:wrap;gap:8px}
+ #tools button,#actions button{font-size:16px;padding:8px 10px;flex:auto}
+ #actions button{min-height:48px}
+ .question{padding:15px}
+ .entry{grid-template-columns:repeat(4,1fr)}
+ .entry h3{grid-column:1/-1}
+ .summary{padding:18px 10px}
+ .entry span{font-size:13px}
+}
+@media(max-width:470px){
+ #settings{padding:20px 16px 12px;gap:14px}
+ .seg span{font-size:14px}
+ .clue{align-items:flex-start}
+ #letter{font-size:32px}
+ #actions .icon{display:none}
+ #tools button,#actions button{font-size:15px;padding:6px}
+ .watch{min-width:90px;font-size:19px}
+ .legend{font-size:13px;gap:5px 12px}
+ .entry{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="wood" x2="0" y2="100%"><stop stop-color="#613236"/><stop offset="1" stop-color="#b46535"/></linearGradient>
+  <radialGradient id="warm"><stop stop-color="#fffab4"/><stop offset=".55" stop-color="#ffba45"/><stop offset="1" stop-color="#9d4929"/></radialGradient>
+  <radialGradient id="glow"><stop stop-color="#ffed88" stop-opacity=".85"/><stop offset="1" stop-color="#ffcf50" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fir" x2="0" y2="100%"><stop stop-color="#237687"/><stop offset="1" stop-color="#07365b"/></linearGradient>
+  <linearGradient id="snow" x2="0" y2="100%"><stop stop-color="#fff"/><stop offset="1" stop-color="#96c7ed"/></linearGradient>
+  <path id="spark" d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10"/>
+  <path id="star" d="M0 -18 Q2 -19 6 -7 L17 -5 Q20 -4 17 -1 L9 6 L11 17 Q11 20 8 18 L0 13 L-9 18 Q-12 19 -11 15 L-9 6 L-18 -2 Q-20 -5 -16 -5 L-6 -7 Q-2 -19 0 -18"/>
+  <g id="tree">
+    <path d="M-5 0v-22h10V0" fill="#573e3a"/>
+    <path fill="url(#fir)" d="M0 -133Q-12 -103 -30 -81l12 -1 -26 39 20 -4 -36 38Q0 4 60 -9L24 -47l20 4 -26 -39 12 1Z"/>
+    <path fill="url(#snow)" d="M0 -134Q-13 -104 -31 -81Q-27 -76 -10 -88Q-12 -72 5 -87Q32 -74 31 -81Q14 -104 0 -134M-19 -78L-45 -43Q-41 -36 -15 -50Q-14 -36 2 -49Q21 -34 17 -49Q46 -34 45 -43L21 -76Q28 -57 6 -67Q-11 -56 -6 -66Q-34 -51 -19 -78M-26 -45L-61 -9Q-57 -2 -32 -11Q-26 0 -10 -11Q-3 2 11 -10Q42 1 35 -11Q64 -1 61 -9L28 -44Q44 -21 17 -31Q8 -21 -7 -29Q-34 -16 -20 -31Q-52 -16 -26 -45"/>
+  </g>
+  <g id="house">
+    <rect x="-32" y="-52" width="64" height="52" rx="4" fill="#29497a"/>
+    <path fill="#183261" d="M-44 -46L0 -84 44 -46Z"/>
+    <path d="M-44 -47L0 -84 44 -47" stroke="url(#snow)" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path stroke="#ffda77" stroke-width="12" d="M-17 -33v16m34 0v-16"/>
+    <path stroke="#583846" stroke-width="2" d="M-24 -25h14m20 0h14M-17 -34v18m34 -18v18"/>
+    <circle cy="-29" r="44" fill="url(#glow)" opacity=".55"/>
+  </g>
+  <g id="face">
+    <circle r="31" fill="#ffc48e"/>
+    <path d="M-16 0q4 6 9 0M7 0q4 6 9 0M-4 12q4 4 8 0" fill="none" stroke="#632d30" stroke-width="2.8" stroke-linecap="round"/>
+    <g fill="#fa8a72"><ellipse cx="-18" cy="8" rx="6" ry="3.5"/><ellipse cx="18" cy="8" rx="6" ry="3.5"/></g>
+  </g>
+  <g id="sheep">
+    <path stroke="#553440" stroke-width="8" stroke-linecap="round" d="M-14 -17v15M14 -17v15"/>
+    <path fill="#fff6dc" d="M-27 -16Q-43 -17 -34 -33Q-41 -46 -24 -48Q-16 -65 -2 -53Q15 -66 21 -49Q39 -50 33 -34Q46 -15 27 -15Q25 0 9 -9Q-4 0 -11 -10Q-25 -3 -27 -16"/>
+    <g fill="#765251"><ellipse cx="-21" cy="-36" rx="10" ry="6"/><ellipse cx="21" cy="-36" rx="10" ry="6"/><rect x="-17" y="-46" width="34" height="34" rx="16"/></g>
+    <path fill="#fff" d="M-17 -41Q-27 -53 -10 -53Q-5 -64 5 -55Q22 -58 17 -44Q13 -39 7 -43Q-4 -36 -9 -43Z"/>
+    <path stroke="white" stroke-linecap="round" stroke-width="3.4" d="M-7 -32v2m14 -2v2"/><path d="M-3 -25h6l-3 4Z" fill="#ffb5ab"/>
+  </g>
+  <symbol id="users" viewBox="0 0 24 24"><path d="M15 20v-1a6 6 0 0 0-12 0v1M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM17 4q6 3 0 7m1 3q4 1 4 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="group" viewBox="0 0 24 24"><path d="M18 21v-1a6 6 0 0 0-12 0v1M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM19 5q5 3 0 7m1 3q3 1 3 5M5 5q-5 3 0 7m-1 3q-3 1-3 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="watchIcon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 5q6 7 0 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m-6 0 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 3v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6ZM15 5h4v14h-4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V3q4-3 8 0t8 0v11q-4 3-8 0t-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="restart" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="yes" viewBox="0 0 24 24"><path d="M3 12l6 6L21 5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="no" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="skip" viewBox="0 0 24 24"><path d="M3 5l9 7-9 7ZM13 5l9 7-9 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Zm1 4h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+</defs>
+</svg>
+<div id="scenery" aria-hidden="true">
+<div id="sky"></div>
+<svg class="lights" viewBox="0 0 1440 104" preserveAspectRatio="none">
+<g transform="translate(0)"><path d="M0 -9Q180 123 360 -9" fill="none" stroke="#031e36" stroke-width="4"/><g transform="translate(22.5 6.5) rotate(28)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffbf43"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(67.5 31.2) rotate(20)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ff6252"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(112.5 47.7) rotate(12)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffe08b"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(157.5 56.0) rotate(4)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#4be2bd"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(202.5 56.0) rotate(-4)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffbf43"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(247.5 47.7) rotate(-12)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ff6252"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(292.5 31.2) rotate(-20)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffe08b"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(337.5 6.5) rotate(-28)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#4be2bd"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g></g>
+<g transform="translate(360)"><path d="M0 -9Q180 123 360 -9" fill="none" stroke="#031e36" stroke-width="4"/><g transform="translate(22.5 6.5) rotate(28)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#4be2bd"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(67.5 31.2) rotate(20)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffbf43"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(112.5 47.7) rotate(12)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ff6252"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(157.5 56.0) rotate(4)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffe08b"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(202.5 56.0) rotate(-4)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#4be2bd"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(247.5 47.7) rotate(-12)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffbf43"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(292.5 31.2) rotate(-20)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ff6252"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(337.5 6.5) rotate(-28)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffe08b"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g></g>
+<g transform="translate(720)"><path d="M0 -9Q180 123 360 -9" fill="none" stroke="#031e36" stroke-width="4"/><g transform="translate(22.5 6.5) rotate(28)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffe08b"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(67.5 31.2) rotate(20)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#4be2bd"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(112.5 47.7) rotate(12)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffbf43"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(157.5 56.0) rotate(4)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ff6252"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(202.5 56.0) rotate(-4)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffe08b"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(247.5 47.7) rotate(-12)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#4be2bd"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(292.5 31.2) rotate(-20)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffbf43"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(337.5 6.5) rotate(-28)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ff6252"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g></g>
+<g transform="translate(1080)"><path d="M0 -9Q180 123 360 -9" fill="none" stroke="#031e36" stroke-width="4"/><g transform="translate(22.5 6.5) rotate(28)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ff6252"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(67.5 31.2) rotate(20)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffe08b"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(112.5 47.7) rotate(12)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#4be2bd"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(157.5 56.0) rotate(4)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffbf43"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(202.5 56.0) rotate(-4)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ff6252"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(247.5 47.7) rotate(-12)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffe08b"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(292.5 31.2) rotate(-20)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#4be2bd"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g><g transform="translate(337.5 6.5) rotate(-28)"><rect x="-4" y="-2" width="8" height="9" rx="2" fill="#133746"/><ellipse cy="14" rx="5.6" ry="9" fill="#ffbf43"/><ellipse cy="12" cx="-1" rx="2" ry="5" fill="#fff9cd" opacity=".8"/></g></g>
+</svg>
+<svg class="land" viewBox="0 0 1440 280" preserveAspectRatio="none">
+<path fill="#3576aa" d="M0 85Q275 225 518 144T1000 135T1440 64V280H0Z"/>
+<path fill="#80b3db" d="M0 141Q223 87 538 206Q815 242 1047 165T1440 120V280H0Z"/>
+<use href="#house" transform="translate(1305 140) scale(.8)"/><use href="#house" transform="translate(1380 129) scale(1.05)"/>
+<use href="#house" transform="translate(150 165) scale(.75)"/>
+<path fill="url(#snow)" d="M0 157Q178 123 473 205T1006 162Q1199 119 1440 149V280H0Z"/>
+<use href="#tree" transform="translate(125 200) scale(.93)"/><use href="#tree" transform="translate(57 217) scale(1.57)"/>
+<use href="#tree" transform="translate(1296 192) scale(.69)"/><use href="#tree" transform="translate(1400 230) scale(1.53)"/>
+<path fill="url(#snow)" d="M0 199Q200 241 388 204T890 234Q1110 270 1440 181V280H0Z"/>
+<use href="#tree" transform="translate(12 273) scale(1.28)"/><use href="#tree" transform="translate(1337 255) scale(1.07)"/>
+<path fill="#edf8ff" d="M0 232Q369 305 854 246T1440 250V280H0Z"/>
+</svg></div>
+<main>
+<section id="home" class="page">
+  <div class="hero">
+    <h1 aria-label="Pasapalabra · Especial Navidad" tabindex="-1"><span>Pasapalabra</span>
+      <span class="ribbon"><svg aria-hidden="true" viewBox="-20 -20 40 40"><use href="#star"/></svg>Especial Navidad<svg aria-hidden="true" viewBox="-20 -20 40 40"><use href="#star"/></svg></span>
+    </h1>
+    <p>¡Una aventura camino de Belén!</p>
+    <svg id="nativity" aria-hidden="true" viewBox="0 0 540 330">
+<ellipse cx="270" cy="305" rx="267" ry="25" fill="url(#snow)"/>
+<ellipse cx="275" cy="308" rx="206" ry="15" fill="#80b7e5"/>
+<use href="#tree" transform="translate(71 294) scale(1.13)"/><use href="#tree" transform="translate(472 291) scale(1.35)"/>
+<path d="M116 300V137L270 61 424 137V300" fill="url(#warm)"/>
+<path d="M151 299V120M184 299V108M218 299V90M252 299V72M288 299V72M322 299V90M356 299V108M389 299V120" stroke="#702e29" stroke-width="3" opacity=".28"/>
+<g fill="url(#wood)" stroke="#542f33" stroke-width="4" stroke-linejoin="round">
+<path d="M114 199l81 -88 -22 -12 -70 72zM426 199l-81 -88 22 -12 70 72z"/>
+<rect x="103" y="126" width="28" height="178" rx="4"/><rect x="409" y="126" width="28" height="178" rx="4"/>
+<path d="M69 135L270 34 471 135 457 160 270 69 83 160Z"/>
+</g>
+<path d="M73 135L267 37Q270 35 276 38L468 135" fill="none" stroke="#baddf5" stroke-width="25" stroke-linecap="round"/>
+<path d="M72 131L270 31 468 131" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M97 121v17m8 -25v15M436 116v19" stroke="white" stroke-width="9" stroke-linecap="round"/>
+<g transform="translate(270 49)">
+<circle r="74" fill="url(#glow)"/>
+<path d="M0 -47L7 -12 27 -27 13 -7 48 0 12 7 28 25 6 13 0 62 -6 13 -28 25 -12 7 -48 0 -13 -7 -27 -27 -7 -12Z" fill="#ffd34e" stroke="#fff9bc" stroke-width="2.5"/>
+<use href="#spark" transform="scale(3.2 3.8)" fill="#fff9bf"/>
+</g>
+<g class="portalGlow"><ellipse cx="270" cy="222" rx="167" ry="149" fill="url(#glow)"/></g>
+<!-- José -->
+<path d="M379 291V166q0 -25 17 -17q8 5 1 15" fill="none" stroke="#69352b" stroke-width="9" stroke-linecap="round"/>
+<path d="M286 291Q279 184 329 184Q377 186 373 291Z" fill="#207873"/>
+<path d="M355 186Q390 216 379 289Q337 309 307 284Q366 261 337 204" fill="#164b56"/>
+<g transform="translate(328 166) rotate(-17)">
+<circle r="47" fill="#ffda79" stroke="#fff2a1" stroke-width="3"/>
+<rect x="-38" y="-37" width="76" height="82" rx="36" fill="#69342b"/>
+<use href="#face"/>
+<path d="M-32 -6Q-3 -10 8 -23L32 -3L30 -34L-25 -34Z" fill="#69342b"/>
+<path d="M-33 0Q-26 23 -10 18Q6 16 11 19Q28 22 32 -5Q40 43 2 47Q-35 45 -33 0" fill="#69342b"/>
+<path d="M-38 -8Q-46 -47 0 -44Q39 -42 39 -8Q1 -29 -38 -8" fill="#e69b45"/>
+<path d="M-37 -15Q-2 -35 36 -15" fill="none" stroke="#ffdc8a" stroke-width="10" stroke-linecap="round"/>
+</g>
+<circle cx="378" cy="225" r="10" fill="#ffbf83"/>
+<!-- María -->
+<path d="M157 289Q152 176 211 194Q250 200 258 289Z" fill="#265daa"/>
+<g transform="translate(209 179) rotate(18)">
+<circle r="47" fill="#ffda79" stroke="#fff2a1" stroke-width="3"/>
+<path d="M-44 97Q-54 66 -42 -10Q-36 -50 6 -42Q48 -36 38 25L26 56Q9 38 -6 29Q-17 72 -44 97" fill="#73d4f4"/>
+<circle r="34" fill="#633333"/>
+<use href="#face"/>
+<path d="M-32 3Q-7 -8 -2 -24Q11 -10 31 -9L28 -27L-17 -37L-34 -19Z" fill="#69342b"/>
+<path d="M-31 34Q-49 -24 -12 -33Q27 -43 34 0" stroke="#f8faf2" fill="none" stroke-width="8" stroke-linecap="round"/>
+</g>
+<path d="M182 242Q185 275 239 248" stroke="#54bdf1" stroke-width="24" fill="none" stroke-linecap="round"/>
+<circle cx="236" cy="248" r="10" fill="#ffbe86"/>
+<!-- Pesebre -->
+<ellipse cx="271" cy="255" rx="75" ry="70" fill="url(#glow)"/>
+<path d="M240 304l67 -35m-67 0l67 35" stroke="#643334" stroke-width="12" stroke-linecap="round"/>
+<path d="M215 260l18 26h76l18 -26" fill="#ac542d" stroke="#75362b" stroke-width="4"/>
+<path d="M221 268l-15 -18 17 6 -5 -18 22 12 63 -1 19 -10 -2 16 18 -6 -19 18Z" fill="#ffdc56"/>
+<g transform="translate(262 240) rotate(12)"><ellipse cx="15" cy="7" rx="39" ry="17" fill="#fffce8"/>
+<circle cx="-11" cy="-2" r="26" fill="#ffdc65" stroke="#fffdc9" stroke-width="3"/>
+<use href="#face" transform="translate(-11 -2) scale(.64)"/><path d="M-16 -17q13 -9 12 2q-3 6 -6 1" stroke="#99522c" stroke-width="3" fill="none"/></g>
+<use href="#sheep" transform="translate(122 307) scale(1.04)"/><use href="#sheep" transform="translate(427 307) scale(.88)"/>
+<use href="#sheep" transform="translate(484 311) scale(.64)"/>
+<g fill="#fff5aa"><use href="#spark" x="48" y="105"/><use href="#spark" x="428" y="69"/><use href="#spark" x="160" y="33"/><use href="#spark" x="507" y="146"/></g>
+</svg>
+  </div>
+  <form id="settings" autocomplete="off" class="paper">
+    <h2>Prepara la partida
+      <svg class="holly" viewBox="0 0 70 50" aria-hidden="true"><path fill="#118461" d="M32 36Q21 27 9 32Q12 21 1 11Q16 16 21 5Q24 16 37 15Z"/><path fill="#23a567" d="M35 35Q47 27 58 34Q57 21 69 16Q57 12 57 2Q49 12 39 7Z"/><path d="M15 19L34 34 55 15" stroke="#075f47" stroke-width="2" fill="none"/><g fill="#e83945" stroke="#b62936"><circle cx="27" cy="33" r="8"/><circle cx="42" cy="31" r="8"/><circle cx="36" cy="41" r="8"/></g><path stroke="white" stroke-width="3" stroke-linecap="round" d="M24 30h1m14-2h1m-7 11h1"/></svg>
+    </h2>
+    <fieldset class="seg teamsChoice" aria-label="Número de equipos">
+      <label><input id="two" type="radio" name="sizeTeams" value="2" checked><span><svg class="icon" aria-hidden="true"><use href="#users"/></svg>2 equipos</span></label>
+      <label><input type="radio" name="sizeTeams" value="3"><span><svg class="icon" aria-hidden="true"><use href="#group"/></svg>3 equipos</span></label>
+    </fieldset>
+    <fieldset class="names"><legend>Nombres de los equipos <small>(opcional)</small></legend>
+      <label ><svg aria-hidden="true" viewBox="-22 -22 44 44"><use href="#star" fill="#ffc638" stroke="#ed9415" stroke-width="2"/></svg><input id="name0" type="text" aria-label="Nombre del equipo 1" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Estrellas de Belén"></label>
+      <label ><svg aria-hidden="true" viewBox="-22 -22 44 44"><path stroke="#98623f" stroke-width="7" d="M0 10v10"/><path d="M0 -21 -13 -6H-8L-17 4H-10L-20 14H20L10 4H17L8 -6H13Z" fill="#15996f"/></svg><input id="name1" type="text" aria-label="Nombre del equipo 2" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Pastores de Belén"></label>
+      <label hidden><svg aria-hidden="true" viewBox="-22 -22 44 44"><path d="M-19 -11L-8 -3 0 -17 8 -3 19 -11 15 11H-15ZM-15 17H15" fill="#ffb332" stroke="#dc821a" stroke-width="3"/></svg><input id="name2" type="text" aria-label="Nombre del equipo 3" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Reyes Magos"></label>
+    </fieldset>
+    <fieldset class="seg durations"><legend><svg class="icon" aria-hidden="true"><use href="#watchIcon"/></svg>Tiempo por pregunta</legend>
+      <label><input type="radio" id="sec20" name="duration" value="20" ><span>20 s</span></label>
+      <label><input type="radio" id="sec30" name="duration" value="30" checked><span>30 s</span></label>
+      <label><input type="radio" id="sec45" name="duration" value="45" ><span>45 s</span></label>
+      <label><input type="radio" id="sec0" name="duration" value="0" ><span>Sin límite</span></label>
+    </fieldset>
+    <label class="soundRow"><svg class="icon" aria-hidden="true"><use href="#volume"/></svg>Sonido<input id="sound" type="checkbox" role="switch"></label>
+    <button class="primary start" type="submit"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>¡Empezar partida!</button>
+    <button type="button" class="how" id="helpHome"><svg class="icon" aria-hidden="true"><use href="#help"/></svg>Cómo jugar</button>
+  </form>
+</section>
+<section class="page" id="board" hidden>
+  <header>
+    <h1 tabindex="-1">Pasapalabra <small>· Especial Navidad</small></h1>
+    <strong class="watch"><svg class="icon" aria-hidden="true"><use href="#watchIcon"/></svg><span id="clock" role="timer"></span></strong>
+    <button id="helpGame" title="Cómo jugar" aria-label="Cómo jugar"><svg class="icon" aria-hidden="true"><use href="#help"/></svg></button>
+    <button id="audio" aria-label="Sonido"><svg class="icon" aria-hidden="true"><use id="soundIcon" href="#mute"/></svg></button>
+    <button id="fullscreen" title="Pantalla completa" aria-label="Pantalla completa"><svg class="icon" aria-hidden="true"><use href="#full"/></svg></button>
+    <button id="end"><svg class="icon" aria-hidden="true"><use href="#flag"/></svg>Finalizar partida</button>
+    <button id="restartGame"><svg class="icon" aria-hidden="true"><use href="#restart"/></svg>Reiniciar partida</button>
+  </header>
+  <div id="teams"></div>
+  <div class="legend"><span>Sin responder</span><span>↻ Pasada</span><span>✓ Acierto</span><span>× Fallo</span><span>Letra actual</span></div>
+  <section class="paper question">
+    <div id="notice" role="status" aria-live="polite"></div>
+    <div class="clue"><b id="letter" aria-hidden="true"></b><div><strong id="mode"></strong><p id="prompt"></p></div></div>
+    <p id="hintText" aria-live="polite"></p>
+    <div id="answer" aria-live="polite"></div>
+    <div id="tools">
+      <button id="hint"><svg class="icon" aria-hidden="true"><use href="#bulb"/></svg>Pedir pista</button>
+      <button id="solution"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg><span id="solutionLabel"></span></button>
+      <button id="timer"><svg class="icon" aria-hidden="true"><use id="timerIcon" href="#play"/></svg><span id="timerLabel"></span></button>
+    </div>
+  </section>
+  <div id="actions">
+    <button id="correct"><svg class="icon" aria-hidden="true"><use href="#yes"/></svg>Correcto</button>
+    <button id="incorrect"><svg class="icon" aria-hidden="true"><use href="#no"/></svg>Fallo</button>
+    <button id="passed"><svg class="icon" aria-hidden="true"><use href="#skip"/></svg>Pasapalabra</button>
+    <button id="continue" hidden>Continuar<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+</section>
+<section class="page" id="results" hidden>
+  <div id="confetti" aria-hidden="true"></div>
+  <div id="endingArt" aria-hidden="true"></div>
+  <div class="paper summary">
+    <h1 id="congrats" tabindex="-1"></h1>
+    <h2 id="winner"></h2>
+    <div id="ranking"></div>
+    <p>Lo más importante de la Navidad no es ganar, sino compartir, ayudar y celebrar juntos el nacimiento de Jesús.</p>
+    <button class="primary" id="again"><svg class="icon" aria-hidden="true"><use href="#restart"/></svg>Jugar otra vez</button>
+    <div id="review"></div>
+  </div>
+</section>
+</main>
+<dialog id="modal" aria-labelledby="modalHeading">
+  <h2 id="modalHeading"></h2>
+  <p id="modalMessage"></p>
+  <div id="rules">
+    <p>Formad dos o tres equipos e inventad un nombre para cada uno. Empieza el equipo 1. Cambiad de portavoz en cada pregunta para que todos participen.</p>
+    <p>El catequista lee la pregunta, inicia el tiempo cuando estén listos y escucha la respuesta en voz alta. Puede aceptar variantes que respeten la letra. Si compartís la pantalla, esperad a que respondan para ver la solución.</p>
+    <ul>
+      <li><b>Correcto</b> suma un punto y el equipo sigue jugando.</li>
+      <li><b>Fallo</b> muestra la respuesta y cambia el turno sin restar puntos.</li>
+      <li><b>Pasapalabra</b> deja la letra para la siguiente vuelta y cambia el turno. Si se agota el tiempo, se pasa automáticamente.</li>
+      <li>Cada equipo tiene <b>3 pistas</b>. Volver a ver la misma pista es gratis.</li>
+    </ul>
+    <p>Gana quien tenga más aciertos. Puede haber empate. Podéis terminar antes con «Finalizar partida».</p>
+    <p><b>Para una hora de clase</b>, dedicad 5 minutos a explicar, 45–50 a jugar y 5–10 a compartir lo aprendido. Hay 24 preguntas por equipo, hasta 72 en total.</p>
+    <p><b>Atajos de teclado</b> · C para correcto, F para fallo, P para pasar, H para pista y espacio para el tiempo. Funcionan fuera de los botones y diálogos.</p>
+  </div>
+  <div class="dialogActions"><button id="cancel" autofocus>Cancelar</button><button id="confirm" class="primary"></button></div>
+</dialog>
+<script>
+'use strict';
+const LETTERS = [...'ABCDEFGHIJLMNÑOPQRSTUVYZ'];
+const BANKS = [
+  [
+    {"letter":"A","mode":"startsWith","prompt":"Mensajero de Dios que anunció a María el nacimiento de Jesús.","answer":"Ángel","hint":"En muchos dibujos lleva alas."},
+    {"letter":"B","mode":"startsWith","prompt":"Pueblo donde nació Jesús.","answer":"Belén","hint":"Allí se sitúa el portal de Navidad."},
+    {"letter":"C","mode":"startsWith","prompt":"Animal en el que tradicionalmente viajan los Reyes Magos.","answer":"Camello","hint":"Puede tener una o dos jorobas."},
+    {"letter":"D","mode":"startsWith","prompt":"Nuestro Padre del cielo, que nos quiere a todos.","answer":"Dios","hint":"Jesús nos enseñó a rezarle."},
+    {"letter":"E","mode":"startsWith","prompt":"Brillaba en el cielo y guio a los Reyes Magos.","answer":"Estrella","hint":"Se suele colocar en lo alto del árbol de Navidad."},
+    {"letter":"F","mode":"startsWith","prompt":"Grupo de personas que forman María, José y Jesús.","answer":"Familia","hint":"También nosotros tenemos una, que nos quiere y cuida."},
+    {"letter":"G","mode":"startsWith","prompt":"Nombre del ángel que anunció a María que iba a ser madre de Jesús.","answer":"Gabriel","hint":"Empieza por «Ga»."},
+    {"letter":"H","mode":"startsWith","prompt":"Así llamamos a otros hijos de nuestros padres.","answer":"Hermanos","hint":"Pueden ser mayores o pequeños que nosotros."},
+    {"letter":"I","mode":"startsWith","prompt":"Regalo de los Reyes Magos que desprende un aroma al quemarlo.","answer":"Incienso","hint":"Se utiliza en algunas celebraciones de la iglesia y sale humo."},
+    {"letter":"J","mode":"startsWith","prompt":"Esposo de María que cuidó de Jesús.","answer":"José","hint":"Era carpintero, según la tradición."},
+    {"letter":"L","mode":"startsWith","prompt":"Lo contrario de la oscuridad.","answer":"Luz","hint":"La necesitamos para ver cuando es de noche."},
+    {"letter":"M","mode":"startsWith","prompt":"Nombre de la madre de Jesús.","answer":"María","hint":"El ángel Gabriel la visitó."},
+    {"letter":"N","mode":"startsWith","prompt":"Fiesta en la que celebramos el nacimiento de Jesús.","answer":"Navidad","hint":"Se celebra el 25 de diciembre."},
+    {"letter":"Ñ","mode":"contains","prompt":"Jesús era uno de estos cuando nació, como cualquier bebé.","answer":"Niño","hint":"Es lo contrario de un adulto."},
+    {"letter":"O","mode":"startsWith","prompt":"Metal precioso de color amarillo que regalaron los Reyes Magos a Jesús.","answer":"Oro","hint":"Muchas coronas y joyas se hacen con él."},
+    {"letter":"P","mode":"startsWith","prompt":"Lugar donde acostaron a Jesús al nacer y donde comen los animales.","answer":"Pesebre","hint":"Es como un comedero para animales."},
+    {"letter":"Q","mode":"startsWith","prompt":"Sentir cariño y amor por alguien.","answer":"Querer","hint":"Es parecido a amar."},
+    {"letter":"R","mode":"startsWith","prompt":"Obsequio que damos a otra persona para mostrarle cariño.","answer":"Regalo","hint":"Lo podemos envolver con papel de colores."},
+    {"letter":"S","mode":"startsWith","prompt":"¿Cómo es una persona que ayuda y comparte con quienes lo necesitan?","answer":"Solidaria","hint":"No piensa solo en sí misma. Empieza por «so»."},
+    {"letter":"T","mode":"startsWith","prompt":"Dulce típico de Navidad hecho tradicionalmente con almendras y miel.","answer":"Turrón","hint":"Puede ser duro o blando."},
+    {"letter":"U","mode":"startsWith","prompt":"Cuando estamos juntos y nos ayudamos, vivimos en…","answer":"Unión","hint":"Es lo contrario de estar separados."},
+    {"letter":"V","mode":"startsWith","prompt":"Canción típica que cantamos en Navidad.","answer":"Villancico","hint":"«Campana sobre campana» es uno."},
+    {"letter":"Y","mode":"contains","prompt":"Los personajes que siguieron una estrella y llevaron regalos a Jesús.","answer":"Reyes Magos","hint":"Según la tradición, se llaman Melchor, Gaspar y Baltasar."},
+    {"letter":"Z","mode":"contains","prompt":"Lo contrario de la guerra.","answer":"Paz","hint":"Cuando las personas viven sin pelear y en armonía."}
+  ],
+  [
+    {"letter":"A","mode":"startsWith","prompt":"Sentimiento de cariño profundo que Jesús nos enseñó a tener hacia los demás.","answer":"Amor","hint":"Lo sentimos por las personas a las que queremos mucho."},
+    {"letter":"B","mode":"startsWith","prompt":"Libro sagrado de los cristianos que contiene las historias de Jesús.","answer":"Biblia","hint":"Se divide en Antiguo y Nuevo Testamento."},
+    {"letter":"C","mode":"startsWith","prompt":"Objeto de metal que suena en muchas iglesias y aparece en los villancicos.","answer":"Campana","hint":"Puede sonar «din, don»."},
+    {"letter":"D","mode":"startsWith","prompt":"Mes del año en el que celebramos la Navidad.","answer":"Diciembre","hint":"Es el último mes del año."},
+    {"letter":"E","mode":"startsWith","prompt":"Sentimiento que nos ayuda a confiar en que vendrán cosas buenas.","answer":"Esperanza","hint":"Nos anima a no rendirnos cuando algo va mal."},
+    {"letter":"F","mode":"startsWith","prompt":"Celebración alegre a la que podemos invitar a amigos y familiares.","answer":"Fiesta","hint":"En un cumpleaños solemos organizar una."},
+    {"letter":"G","mode":"startsWith","prompt":"Nombre tradicional del Rey Mago que empieza por esta letra.","answer":"Gaspar","hint":"Es uno de los tres, junto a Melchor y Baltasar."},
+    {"letter":"H","mode":"startsWith","prompt":"Jesús es el … de Dios.","answer":"Hijo","hint":"Completa la frase: un padre tiene un…"},
+    {"letter":"I","mode":"startsWith","prompt":"Lugar donde los cristianos nos reunimos para rezar y celebrar la misa.","answer":"Iglesia","hint":"Suele tener un altar y a veces un campanario."},
+    {"letter":"J","mode":"startsWith","prompt":"Nombre del niño cuyo nacimiento celebramos en Navidad.","answer":"Jesús","hint":"Su madre es María."},
+    {"letter":"L","mode":"startsWith","prompt":"Material suave con el que hacemos jerseys y bufandas, que se obtiene de las ovejas.","answer":"Lana","hint":"Abriga mucho en invierno."},
+    {"letter":"M","mode":"startsWith","prompt":"Nombre tradicional del Rey Mago que empieza por esta letra.","answer":"Melchor","hint":"Es uno de los tres, junto a Gaspar y Baltasar."},
+    {"letter":"N","mode":"startsWith","prompt":"Nombre de la noche del 24 de diciembre.","answer":"Nochebuena","hint":"Es la noche anterior a Navidad."},
+    {"letter":"Ñ","mode":"contains","prompt":"Periodo de doce meses que empieza en enero y termina en diciembre.","answer":"Año","hint":"Lo cambiamos después de las doce uvas."},
+    {"letter":"O","mode":"startsWith","prompt":"Palabras que dirigimos a Dios cuando rezamos.","answer":"Oración","hint":"El Padrenuestro es una."},
+    {"letter":"P","mode":"startsWith","prompt":"Persona que cuida un rebaño y que aparece en el relato del nacimiento de Jesús.","answer":"Pastor","hint":"Cuida ovejas."},
+    {"letter":"Q","mode":"startsWith","prompt":"Alimento hecho con leche que podemos compartir en una comida navideña.","answer":"Queso","hint":"Puede ser de vaca, cabra u oveja."},
+    {"letter":"R","mode":"startsWith","prompt":"Persona que gobierna un reino y que puede llevar una corona.","answer":"Rey","hint":"Melchor es uno de ellos según la tradición."},
+    {"letter":"S","mode":"startsWith","prompt":"Gesto que hacemos con la boca cuando estamos contentos.","answer":"Sonrisa","hint":"Es una manera de mostrar alegría."},
+    {"letter":"T","mode":"startsWith","prompt":"Vehículo que, según la tradición navideña, utiliza Papá Noel sobre la nieve.","answer":"Trineo","hint":"Lo tiran unos renos en los cuentos."},
+    {"letter":"U","mode":"startsWith","prompt":"Frutas de las que en España comemos doce en Nochevieja.","answer":"Uvas","hint":"Crecen en racimos."},
+    {"letter":"V","mode":"startsWith","prompt":"Objeto de cera que encendemos para que nos dé una pequeña luz.","answer":"Vela","hint":"Tiene una mecha y se usa en la corona de Adviento."},
+    {"letter":"Y","mode":"contains","prompt":"Echar una mano a alguien cuando tiene un problema.","answer":"Ayudar","hint":"Es lo que hacemos cuando un amigo necesita algo."},
+    {"letter":"Z","mode":"contains","prompt":"Gesto de cariño que hacemos rodeando a alguien con los brazos.","answer":"Abrazo","hint":"Se lo damos a alguien cuando queremos mostrarle cariño o consolarle."}
+  ],
+  [
+    {"letter":"A","mode":"startsWith","prompt":"Tiempo de preparación para la Navidad en el que esperamos la llegada de Jesús.","answer":"Adviento","hint":"Comprende cuatro domingos antes de Navidad."},
+    {"letter":"B","mode":"startsWith","prompt":"Nombre tradicional del Rey Mago que empieza por esta letra.","answer":"Baltasar","hint":"Es uno de los tres, junto a Melchor y Gaspar."},
+    {"letter":"C","mode":"startsWith","prompt":"Adorno circular de ramas en el que ponemos cuatro velas durante el Adviento.","answer":"Corona","hint":"Tiene forma de círculo."},
+    {"letter":"D","mode":"startsWith","prompt":"Entregar algo a otra persona, por ejemplo, un regalo.","answer":"Dar","hint":"Es lo contrario de recibir."},
+    {"letter":"E","mode":"startsWith","prompt":"Relato que nos cuenta la vida y las enseñanzas de Jesús.","answer":"Evangelio","hint":"En la misa se lee un fragmento. Hay cuatro en el Nuevo Testamento."},
+    {"letter":"F","mode":"startsWith","prompt":"Cuando una persona está muy contenta, decimos que es…","answer":"Feliz","hint":"Se lo deseamos a los demás al decir «… Navidad»."},
+    {"letter":"G","mode":"startsWith","prompt":"Cualidad de quien comparte lo que tiene y da a los demás sin esperar nada a cambio.","answer":"Generosidad","hint":"Es lo contrario del egoísmo."},
+    {"letter":"H","mode":"startsWith","prompt":"Lugar donde vivimos y nos sentimos queridos y protegidos por nuestra familia.","answer":"Hogar","hint":"Es otra forma cariñosa de llamar a nuestra casa."},
+    {"letter":"I","mode":"startsWith","prompt":"Estación del año en la que celebramos la Navidad en España.","answer":"Invierno","hint":"Hace frío y a veces nieva."},
+    {"letter":"J","mode":"startsWith","prompt":"Objeto con el que jugamos y que podemos recibir como regalo de Navidad.","answer":"Juguete","hint":"Puede ser un muñeco, un coche de plástico o una pelota."},
+    {"letter":"L","mode":"startsWith","prompt":"Adorno de cinta que hacemos sobre un regalo al envolverlo.","answer":"Lazo","hint":"Se parece al nudo que hacemos en los cordones."},
+    {"letter":"M","mode":"startsWith","prompt":"Regalo de los Reyes Magos a Jesús que no era ni oro ni incienso.","answer":"Mirra","hint":"Es una resina aromática; empieza por «mi»."},
+    {"letter":"N","mode":"startsWith","prompt":"Nombre de la noche del 31 de diciembre.","answer":"Nochevieja","hint":"Esa noche comemos doce uvas."},
+    {"letter":"Ñ","mode":"contains","prompt":"Lo contrario de grande, como era Jesús cuando nació.","answer":"Pequeño","hint":"También decimos que un bebé es muy…"},
+    {"letter":"O","mode":"startsWith","prompt":"Animal con lana que cuidan los pastores.","answer":"Oveja","hint":"Hace «beee»."},
+    {"letter":"P","mode":"startsWith","prompt":"Lo que pedimos cuando hemos hecho daño a alguien o nos hemos portado mal.","answer":"Perdón","hint":"Pedirlo es una forma de reconciliarnos."},
+    {"letter":"Q","mode":"contains","prompt":"Grupo de personas que juega junto para alcanzar un mismo objetivo, como en este Pasapalabra.","answer":"Equipo","hint":"Estamos divididos en dos o tres de ellos."},
+    {"letter":"R","mode":"startsWith","prompt":"Animales que, según la tradición, tiran del trineo de Papá Noel.","answer":"Renos","hint":"Uno de ellos se llama Rudolph en un cuento."},
+    {"letter":"S","mode":"startsWith","prompt":"Nombre que damos a María, José y Jesús juntos; son la … Familia.","answer":"Sagrada","hint":"Completa la expresión «la … Familia»."},
+    {"letter":"T","mode":"startsWith","prompt":"Instrumento de percusión que toca el niño de un conocido villancico.","answer":"Tambor","hint":"Suena al golpearlo con las manos o con baquetas."},
+    {"letter":"U","mode":"contains","prompt":"Cama pequeña donde duerme un bebé.","answer":"Cuna","hint":"Jesús fue acostado en un pesebre en lugar de una cama así."},
+    {"letter":"V","mode":"startsWith","prompt":"Acción de ir a ver a alguien, como hicieron los Reyes Magos con Jesús.","answer":"Visita","hint":"Si vamos a casa de los abuelos, les hacemos una…"},
+    {"letter":"Y","mode":"contains","prompt":"Animal grande parecido a una vaca que suele aparecer en los belenes tradicionales junto a la mula.","answer":"Buey","hint":"Es un animal de granja con cuernos."},
+    {"letter":"Z","mode":"startsWith","prompt":"Calzado que algunos niños dejan preparado para recibir los regalos de los Reyes Magos.","answer":"Zapato","hint":"Nos lo ponemos en el pie."}
+  ]
+];
+
+function validateBanks() {
+  const answers = new Set();
+  const normalize = s => s.toUpperCase().replace(/[ÁÉÍÓÚÜ]/g, c => 'AEIOUU'['ÁÉÍÓÚÜ'.indexOf(c)]);
+  if (BANKS.length !== 3) throw Error('Se necesitan tres bancos');
+  for (const bank of BANKS) {
+    if (bank.length !== 24) throw Error('Rosco incompleto');
+    bank.forEach(({letter, mode, prompt, answer, hint}, i) => {
+      const key = normalize(answer);
+      const valid = mode === 'startsWith' ? key.startsWith(letter) : mode === 'contains' && key.includes(letter);
+      if (letter !== LETTERS[i] || !prompt || !hint || !valid || answers.has(key)) {
+        throw Error('Pregunta no válida para la letra ' + letter);
+      }
+      answers.add(key);
+    });
+  }
+}
+validateBanks();
+
+// Partida. Solo se modifican las copias de las preguntas.
+let game = null;
+const $ = id => document.getElementById(id);
+const modal = $('modal');
+const currentTeam = () => game.teams[game.active];
+const question = team => team.questions[team.cursor];
+const pending = q => q.status === 'unanswered' || q.status === 'passed';
+const playing = () => game?.phase === 'playing' && !modal.open;
+
+function scores(team) {
+  const count = status => team.questions.filter(q => q.status === status).length;
+  return {correct: count('correct'), incorrect: count('incorrect'),
+          pending: team.questions.filter(pending).length, used: 3 - team.hints};
+}
+function createGame(names, seconds, sound) {
+  const banks = [...BANKS];
+  const teams = names.map(name => {
+    const [bank] = banks.splice(Math.floor(Math.random() * banks.length), 1);
+    return {name, cursor: 0, hints: 3, questions: bank.map(q => ({...q, status: 'unanswered', hintUsed: false}))};
+  });
+  return {teams, seconds, sound, phase: 'playing', active: 0, hint: false, solution: false, lockedUntil: 0};
+}
+function startGame(event) {
+  event.preventDefault();
+  if (game || modal.open) return;
+  const form = $('settings');
+  const names = Array.from({length: Number(form.elements.sizeTeams.value)}, (_, i) =>
+    $('name'+i).value.trim().slice(0,30) || 'Equipo ' + (i+1));
+  game = createGame(names, Number(form.elements.duration.value), $('sound').checked);
+  form.reset();
+  if (game.sound) enableAudio();
+  renderSound();
+  showPage('board');
+  showQuestion(true);
+}
+function advanceCursor(team) {
+  for (let step = 1; step <= team.questions.length; step++) {
+    const index = (team.cursor + step) % team.questions.length;
+    if (pending(team.questions[index])) {
+      team.cursor = index;
+      return;
+    }
+  }
+}
+function nextQuestion(changeTeam, expired = false) {
+  advanceCursor(currentTeam());
+  const teams = game.teams;
+  for (let i = 0; i < teams.length; i++) {
+    const index = (game.active + i + Number(changeTeam)) % teams.length;
+    if (teams[index].questions.some(pending)) {
+      const turn = index !== game.active || changeTeam;
+      game.active = index;
+      game.phase = 'playing';
+      game.lockedUntil = performance.now() + 320;
+      showQuestion(turn, expired);
+      return;
+    }
+  }
+  finishGame();
+}
+function resolveQuestion(status, expired = false) {
+  if (!playing() || performance.now() < game.lockedUntil) return;
+  if (!expired && deadline !== null && !updateClock()) return;
+  stopClock();
+  question(currentTeam()).status = status;
+  playChime(status);
+  if (status === 'passed') {
+    nextQuestion(true, expired);
+    return;
+  }
+  game.phase = 'feedback';
+  game.lockedUntil = performance.now() + 320;
+  renderTeams();
+  renderPanel();
+  $('continue').focus({preventScroll:true});
+}
+function proceed() {
+  if (game?.phase !== 'feedback' || modal.open || performance.now() < game.lockedUntil) return;
+  nextQuestion(question(currentTeam()).status === 'incorrect');
+}
+function useHint() {
+  if (!playing() || game.hint) return;
+  const team = currentTeam(), q = question(team);
+  if (!q.hintUsed) {
+    if (!team.hints) return;
+    team.hints--;
+    q.hintUsed = true;
+  }
+  $('notice').className = 'srOnly';
+  game.hint = true;
+  renderTeams();
+  renderPanel();
+}
+function finishGame() {
+  stopClock();
+  game.phase = 'finished';
+  showPage('results');
+  renderResults();
+  playChime('finish');
+}
+function resetGame() {
+  stopClock();
+  if (modal.open) modal.close();
+  stopAudio();
+  game = null;
+  document.getAnimations().forEach(a => { if (!a.effect?.target?.closest('#scenery')) a.cancel(); });
+  for (const id of ['teams','ranking','notice','review','winner','hintText','answer','prompt','confetti']) $(id).replaceChildren();
+  $('settings').reset();
+  $('two').checked = $('sec30').checked = true;
+  $('sound').checked = false;
+  for (let i = 0; i < 3; i++) $('name'+i).value = '';
+  syncTeams();
+  document.body.classList.remove('completed');
+  showPage('home');
+}
+
+// Hay un único reloj. Cada nueva pregunta espera al catequista.
+let deadline = null, remaining = 0, frame = null;
+function stopClock() {
+  cancelAnimationFrame(frame);
+  frame = deadline = null;
+}
+function renderClock() {
+  const seconds = Math.ceil(remaining / 1000);
+  $('clock').textContent = game.seconds ? seconds + ' s' : 'Sin límite';
+  $('clock').classList.toggle('urgent', !!game.seconds && seconds <= 5 && playing());
+  $('timer').hidden = !game.seconds;
+  $('timerLabel').textContent = deadline !== null ? 'Pausar tiempo' :
+    remaining < game.seconds * 1000 ? 'Reanudar tiempo' : 'Iniciar tiempo';
+  $('timerIcon').setAttribute('href', deadline === null ? '#play' : '#pause');
+}
+function updateClock() {
+  remaining = Math.max(0, deadline - performance.now());
+  if (!remaining) {
+    stopClock();
+    resolveQuestion('passed', true);
+    return false;
+  }
+  return true;
+}
+function tick() {
+  if (deadline === null || !updateClock()) return;
+  if ($('clock').textContent !== Math.ceil(remaining / 1000) + ' s') renderClock();
+  frame = requestAnimationFrame(tick);
+}
+function pauseClock() {
+  if (deadline === null || !updateClock()) return;
+  stopClock();
+  renderClock();
+}
+function toggleClock() {
+  if (!playing() || !game.seconds || document.hidden) return;
+  if (deadline !== null) return pauseClock();
+  $('notice').className = 'srOnly';
+  deadline = performance.now() + remaining;
+  renderClock();
+  tick();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseClock(); });
+window.addEventListener('pageshow', event => { if (event.persisted || !game) resetGame(); });
+
+// Pantallas y roscos
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(el => el.hidden = el.id !== id);
+  document.body.classList.toggle('inGame', id === 'board');
+  $(id).querySelector('h1').focus({preventScroll:true});
+  window.scrollTo(0, 0);
+}
+function syncTeams() {
+  const hide = $('two').checked;
+  $('name2').parentElement.hidden = hide;
+  if (hide) $('name2').value = '';
+}
+function element(tag, cls, text) {
+  const el = document.createElement(tag);
+  el.className = cls;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+function svgNode(tag, attrs, value) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k,v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (value) el.textContent = value;
+  return el;
+}
+const statusLabel = {unanswered:'sin responder', passed:'pasada', correct:'acierto', incorrect:'fallo'};
+const marks = {passed:'↻', correct:'✓', incorrect:'×'};
+function wheel(team, active) {
+  const svg = svgNode('svg',{viewBox:'-155 -155 310 310', class:'wheel', role:'img'});
+  const description = [];
+  team.questions.forEach(({letter,status},i) => {
+    const angle = 2 * Math.PI * i / LETTERS.length;
+    const here = active && i === team.cursor && game.phase === 'playing';
+    const g = svgNode('g',{transform:'translate(' + 130*Math.sin(angle) + ' ' + -130*Math.cos(angle) + ')',class:status});
+    description.push(letter + ', ' + statusLabel[status] + (here ? ', letra actual' : ''));
+    if (here) g.append(svgNode('circle',{r:19.2,class:'halo'}));
+    g.append(svgNode('circle',{r:15.5}),svgNode('text',{y:8},letter));
+    if (marks[status]) {
+      const badge = svgNode('g',{transform:'translate(' + -23*Math.sin(angle) + ' ' + 23*Math.cos(angle) + ')'});
+      badge.append(svgNode('text',{y:6,class:'mark'},marks[status]));
+      g.append(badge);
+    }
+    svg.append(g);
+  });
+  svg.setAttribute('aria-label',description.join('. '));
+  return svg;
+}
+function renderTeams() {
+  $('teams').replaceChildren(...game.teams.map(team => {
+    const s = scores(team), active = team === currentTeam() && s.pending > 0;
+    const card = element('article', 'team' + (active ? ' active' : ''));
+    const ring = element('div','ring');
+    const center = element('div','center');
+    center.append(element('b','',s.correct),element('span','',s.correct === 1 ? 'Acierto' : 'Aciertos'));
+    ring.append(wheel(team, active),center);
+    const info = element('div','stats');
+    if (!s.pending) info.append(element('strong','turn','Rosco completado'));
+    else if (active) info.append(element('strong','turn','¡Turno de'));
+    info.append(element('h2','',team.name + (active ? '!' : '')));
+    for (const [label, value] of [['Fallos',s.incorrect],['Pendientes',s.pending],['Comodines',team.hints]]) {
+      const row = element('div','stat',label);
+      row.append(element('b','',value));
+      info.append(row);
+    }
+    card.append(ring,info);
+    return card;
+  }));
+}
+function showQuestion(turn, expired = false) {
+  game.hint = game.solution = false;
+  remaining = game.seconds * 1000;
+  renderClock();
+  $('notice').className = expired ? 'timeout' : 'srOnly';
+  $('notice').textContent = (expired ? '¡Tiempo agotado! Pasapalabra. ' : '') + '¡Turno de ' + currentTeam().name + '!';
+  renderTeams();
+  renderPanel();
+  if (turn) animateIn(document.querySelector('.active'));
+  $('prompt').tabIndex = -1;
+  $('prompt').focus({preventScroll:true});
+}
+function renderPanel() {
+  const team = currentTeam(), q = question(team);
+  const feedback = game.phase === 'feedback';
+  $('letter').textContent = q.letter;
+  $('mode').textContent = (q.mode === 'contains' ? 'Contiene la ' : 'Empieza por ') + q.letter;
+  $('prompt').textContent = q.prompt;
+  $('hintText').textContent = game.hint && !feedback ? 'Pista · ' + q.hint : '';
+  $('tools').hidden = feedback;
+  $('hint').disabled = game.hint || (!team.hints && !q.hintUsed);
+  $('solutionLabel').textContent = game.solution ? 'Ocultar solución' : 'Ver solución';
+  $('answer').className = feedback ? q.status : 'reveal';
+  $('answer').textContent = feedback ? (q.status === 'correct' ? '¡Correcto! ' : 'La respuesta era ') + q.answer :
+    game.solution ? 'Solución · ' + q.answer : '';
+  for (const id of ['correct','incorrect','passed']) $(id).disabled = $(id).hidden = feedback;
+  $('continue').hidden = !feedback;
+  if (feedback) {
+    $('notice').className = 'srOnly';
+    if (q.status === 'correct') animateIn($('answer'));
+    renderClock();
+  }
+}
+function renderResults() {
+  const ranked = game.teams.map(team => ({team,...scores(team)})).sort((a,b) => b.correct - a.correct);
+  const complete = ranked.every(s => !s.pending);
+  document.body.classList.toggle('completed',complete);
+  $('congrats').textContent = complete ? '¡Juntos hemos llegado a Belén!' : '¡Gracias por participar!';
+  const winners = ranked.filter(s => s.correct === ranked[0].correct).map(s => s.team.name);
+  $('winner').textContent = (winners.length > 1 ? '¡Victoria compartida! ' : '¡Enhorabuena, ') +
+    new Intl.ListFormat('es').format(winners) + (winners.length === 1 ? '!' : '');
+  let rank = 1;
+  ranked.forEach(({team,correct,incorrect,pending,used},index) => {
+    if (index && correct !== ranked[index-1].correct) rank = index+1;
+    const entry = element('article',rank === 1 ? 'entry leading' : 'entry');
+    entry.append(element('h3','',rank + '. ' + team.name));
+    for (const [label,n] of [['Aciertos',correct],['Fallos',incorrect],['Pendientes',pending],['Pistas usadas',used]]) {
+      const line = element('span','',label);
+      line.prepend(element('b','',n));
+      entry.append(line);
+    }
+    $('ranking').append(entry);
+    const review = element('details','');
+    review.append(element('summary','','Repasar · ' + team.name));
+    for (const q of team.questions) {
+      if (q.status === 'correct') continue;
+      const line = element('p','');
+      line.append(element('b','',q.letter + ' · ' + (q.status === 'incorrect' ? 'Fallo' : 'Pendiente') + ' · '),
+        q.prompt,element('strong','',' → ' + q.answer));
+      review.append(line);
+    }
+    if (review.childElementCount > 1) $('review').append(review);
+  });
+  for (let i=0; i<(complete ? 64 : 14); i++) {
+    const spark = element('i','','★');
+    spark.style.cssText = 'left:' + Math.random()*98 + '%;animation-delay:' + Math.random()*1.7 + 's';
+    $('confetti').append(spark);
+  }
+}
+function showDialog(kind) {
+  if (modal.open) return;
+  pauseClock();
+  const help = kind === 'help', restart = kind === 'restart';
+  $('modalHeading').textContent = help ? 'Cómo jugar' : restart ? '¿Quieres reiniciar la partida?' : '¿Quieres finalizar la partida?';
+  $('modalMessage').textContent = help ? '' : restart ? 'Se borrarán los nombres y los resultados de todos los equipos' :
+    'Veréis los resultados. Las letras sin resolver quedarán pendientes y ya no podréis continuar.';
+  $('rules').hidden = !help;
+  $('cancel').textContent = help ? 'Entendido' : 'Cancelar';
+  $('confirm').hidden = help;
+  $('confirm').textContent = restart ? 'Reiniciar' : 'Finalizar';
+  $('confirm').onclick = () => {
+    modal.close();
+    if (restart) resetGame();
+    else if (!help) finishGame();
+  };
+  modal.showModal();
+  modal.scrollTop = 0;
+}
+
+// Efectos locales
+function animateIn(el) {
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    el.animate([{transform:'scale(.94)', opacity:.7},{transform:'scale(1)',opacity:1}], {duration:350,easing:'ease-out'});
+}
+let audioContext = null;
+function stopAudio() {
+  if (audioContext) audioContext.close().catch(()=>{});
+  audioContext = null;
+}
+function enableAudio() {
+  try {
+    audioContext = new AudioContext();
+    audioContext.resume().catch(()=>{});
+  } catch { game.sound = false; }
+  renderSound();
+}
+function renderSound() {
+  $('soundIcon').setAttribute('href',game.sound ? '#volume' : '#mute');
+  $('audio').setAttribute('aria-pressed',String(game.sound));
+  $('audio').title = game.sound ? 'Desactivar sonido' : 'Activar sonido';
+}
+function playChime(action) {
+  if (!audioContext || !game.sound) return;
+  const notes = {correct:[659,988,1319], incorrect:[392,330], passed:[523,587], finish:[523,659,784,1047,1319,1568]};
+  notes[action].forEach((frequency,i) => {
+    const tone = audioContext.createOscillator(), gain = audioContext.createGain();
+    const t = audioContext.currentTime + i*.12;
+    tone.frequency.value = frequency;
+    gain.gain.setValueAtTime(0,t);
+    gain.gain.linearRampToValueAtTime(.095,t+.012);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.55);
+    tone.connect(gain).connect(audioContext.destination);
+    tone.start(t);
+    tone.stop(t+.56);
+  });
+}
+function makeSnow() {
+  for (let i=0; i<128; i++) {
+    const star = i%7 === 0;
+    const dot = element('i',star ? 'twinkle' : 'snowflake',star ? '✦' : '');
+    dot.style.cssText = 'left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;opacity:'+
+      (.28+Math.random()*.65)+';font-size:'+(10+Math.random()*14)+'px;animation-delay:-'+Math.random()*18+'s';
+    $('sky').append(dot);
+  }
+}
+$('settings').onsubmit = startGame;
+$('settings').onchange = syncTeams;
+$('helpHome').onclick = $('helpGame').onclick = () => showDialog('help');
+$('end').onclick = () => showDialog('finish');
+$('restartGame').onclick = () => showDialog('restart');
+$('cancel').onclick = () => modal.close();
+$('again').onclick = resetGame;
+$('continue').onclick = proceed;
+$('audio').onclick = () => {
+  game.sound = !game.sound;
+  if (game.sound) enableAudio();
+  else stopAudio();
+  renderSound();
+};
+$('fullscreen').hidden = !document.fullscreenEnabled;
+$('fullscreen').onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch { $('fullscreen').hidden = true; }
+};
+document.addEventListener('fullscreenchange', () => {
+  $('fullscreen').title = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa';
+  $('fullscreen').setAttribute('aria-label',$('fullscreen').title);
+});
+$('hint').onclick = useHint;
+$('solution').onclick = () => {
+  if (!playing()) return;
+  $('notice').className = 'srOnly';
+  game.solution = !game.solution;
+  renderPanel();
+};
+$('timer').onclick = toggleClock;
+for (const status of ['correct','incorrect','passed']) $(status).onclick = () => resolveQuestion(status);
+document.addEventListener('keydown', event => {
+  if (!playing() || event.altKey || event.ctrlKey || event.metaKey ||
+      event.target.closest('input,button,select,textarea,dialog,summary,[contenteditable]')) return;
+  const action = {c:'correct',f:'incorrect',p:'passed',h:'hint',' ':'timer'}[event.key.toLowerCase()];
+  if (!action) return;
+  event.preventDefault();
+  if (!event.repeat) $(action).click();
+});
+$('endingArt').append($('nativity').cloneNode(true));
+$('endingArt').firstChild.removeAttribute('id');
+makeSnow();
+resetGame();
+</script>
+</body>
+</html>
